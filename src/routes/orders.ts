@@ -9,7 +9,9 @@ export async function handleOrders(req: IncomingMessage, res: ServerResponse, ur
     return;
   }
   if (req.method === 'GET') {
-    const orders: Order[] = listOrders(session.userId);
+    const limit = Math.min(Number(url.searchParams.get('limit') ?? 50), 100);
+    const offset = Number(url.searchParams.get('offset') ?? 0);
+    const orders: Order[] = listOrders(session.userId, limit, offset);
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ orders }));
     return;
   }
