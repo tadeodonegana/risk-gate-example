@@ -1,0 +1,9 @@
+.github/risk-gate.yml
+  ai_agent 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "df0ea3f2209c59108869d4962ee74a093c5144db",
+  "prompts": {}
+}
