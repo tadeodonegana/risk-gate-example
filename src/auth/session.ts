@@ -1,7 +1,7 @@
 import type { IncomingMessage } from 'node:http';
 
-/** Sessions expire after 12 hours. */
-export const SESSION_TTL_SECONDS = 12 * 60 * 60;
+/** Sessions expire after 1 hour. */
+export const SESSION_TTL_SECONDS = 60 * 60;
 
 export interface Session {
   userId: string;
