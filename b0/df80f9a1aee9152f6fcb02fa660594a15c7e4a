@@ -1,0 +1,9 @@
+src/auth/session.ts
+  ai_agent 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "b0df80f9a1aee9152f6fcb02fa660594a15c7e4a",
+  "prompts": {}
+}
