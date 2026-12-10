@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tadeodonegana/risk-gate/main/schema/risk-gate.schema.json
+#
+# risk-gate gives each pull request a risk tier. The tier sets how many human approvals it needs.
+# Docs: https://risk-gate.readthedocs.io/
+
+mode: enforce
+
+tiers: # lowest risk first; Jev reads the descriptions
+  - name: low
+    description: Docs, tests, comments or copy. No change to runtime behavior.
+    approvals: 0
+  - name: medium
+    description: A normal feature or bug fix inside one module.
+    approvals: 1
+  - name: high
+    description: Shared code, a public API, the data model or payments.
+    approvals: 2
+  - name: critical
+    description: Authentication, permissions, secrets, infrastructure or database migrations.
+    approvals: 2
+
+# Each rule sets the lowest tier that a matched PR can get.
+# Changes to .github/workflows/** and to this file always get the highest tier.
+rules:
+  - name: database migrations
+    paths: ["db/migrations/**"]
+    min_tier: high
+  - name: auth and permissions
+    paths: ["src/auth/**"]
+    min_tier: critical
+  - name: payments
+    paths: ["src/payments/**"]
+    min_tier: high
+  - name: infrastructure
+    paths: ["infra/**"]
+    min_tier: critical
+  - name: large change
+    min_changed_lines: 600
+    min_tier: high
+
+# A PR from a bot account (a coding agent) needs at least 1 human approval.
+require_human_for_agent_prs: true
+
+decider:
+  model: typesafe/jev-1.14
+  on_error: critical

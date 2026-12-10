@@ -1,0 +1,33 @@
+# Demo only: opens a pull request as github-actions[bot], to show how risk-gate
+# treats pull requests from coding agents (require_human_for_agent_prs).
+name: demo-agent-pr
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch for the agent PR
+        required: true
+        default: agent/contributing-guide
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          printf '# Contributing\n\nOpen a pull request against `main`. risk-gate tells you how many approvals it needs.\n' > CONTRIBUTING.md
+          git add CONTRIBUTING.md
+          git commit -m "docs: add a contributing guide"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "docs: add a contributing guide" --body "Opened by a coding agent (github-actions[bot])."
