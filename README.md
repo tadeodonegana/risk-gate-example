@@ -31,6 +31,19 @@ This repository is a reference for [risk-gate](https://github.com/tadeodonegana/
 | 600 or more changed lines | `high` |
 | `.github/workflows/**` and `.github/risk-gate.yml` (built in) | `critical` |
 
+## Example pull requests
+
+Each pull request shows one case. Open the `risk-gate` check and click **Details** to see why it got its tier.
+
+| Pull request | What it changes | Result |
+|---|---|---|
+| [#1](../../pull/1) | Docs only | `low`, 0 approvals: merged |
+| [#2](../../pull/2) | A feature in one module | `medium`, needs 1 approval |
+| [#3](../../pull/3) | A database migration | the rule sets `high`, Jev raises it to `critical`: needs 2 approvals |
+| [#4](../../pull/4) | Authentication code | `critical` from the rule: needs 2 approvals |
+| [#5](../../pull/5) | The risk-gate config itself | `critical` from the built-in rule: needs 2 approvals |
+| [#6](../../pull/6) | Docs, opened by a coding agent (`github-actions[bot]`) | `low`, but an agent PR needs 1 human approval: approved |
+
 ## The service
 
 ```sh
