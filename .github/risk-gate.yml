@@ -30,7 +30,7 @@ rules:
     min_tier: critical
   - name: payments
     paths: ["src/payments/**"]
-    min_tier: high
+    min_tier: critical
   - name: infrastructure
     paths: ["infra/**"]
     min_tier: critical
