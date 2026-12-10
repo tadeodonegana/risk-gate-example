@@ -1,0 +1,9 @@
+db/migrations/003_index_orders_created_at.sql
+  ai_agent 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "ded9278af6a568f755635925409598384f341451",
+  "prompts": {}
+}
